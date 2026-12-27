@@ -176,15 +176,13 @@
         console.error('Stack:', err.stack);
 
         document.getElementById('spinner').style.display = 'none';
-        document.getElementById('status').textContent = 'אירעה שגיאה';
-        document.getElementById('error').textContent = err.message;
+        document.getElementById('status').textContent = 'תקלה זמנית במערכת התשלומים';
+        document.getElementById('error').innerHTML =
+          'לא ניתן כרגע לבצע את התשלום עקב תקלה זמנית בספק הסליקה.<br>' +
+          'ההזמנה שלך נשמרה - אנא נסו שוב בעוד מספר דקות.<br>' +
+          'אם התקלה נמשכת, ניתן לפנות למכללה.';
         document.getElementById('error').style.display = 'block';
         document.getElementById('retryBtn').style.display = 'inline-block';
-
-        // Show debug info
-        const debugDiv = document.getElementById('debug');
-        debugDiv.textContent = `Debug Info:\n${err.stack || err.message}`;
-        debugDiv.style.display = 'block';
       }
     }
 
